@@ -1,0 +1,19 @@
+# Approach 2: conventional fine-tuning (all parameters trainable)
+model_yaml: configs/model.yaml
+manifest: data/torgo/manifest.csv
+out_dir: exp/finetune
+mode: finetune
+
+seed: 42
+epochs: 30
+lr: 2.0e-5            # small: every pretrained weight moves
+weight_decay: 0.01
+warmup_steps: 500
+max_batch_seconds: 120   # seconds of padded audio per batch (lower if GPU runs out of memory)
+grad_accum: 1
+clip_grad: 1.0
+patience: 5           # early stop after 5 epochs without a better validation loss
+select_metric: loss
+num_workers: 2
+amp: true
+device: auto

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+data/
+exp/
+results/
+pretrained/
+tests/_tiny_model/
+.venv/
+logs/
+exp_superseded_emptyclips/

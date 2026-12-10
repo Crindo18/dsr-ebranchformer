@@ -1,0 +1,18 @@
+# Python 3.10-3.12 recommended. Install PyTorch first for your CUDA version:
+#   https://pytorch.org/get-started/locally/
+torch>=2.1
+torchaudio>=2.1
+espnet>=202402
+espnet_model_zoo
+editdistance          # ESPnet needs it to report CER during validation
+sentencepiece
+soundfile
+scipy
+numpy
+pandas
+xlrd                  # UASpeech word list (.xls)
+pyyaml
+matplotlib
+gradio>=4.0           # Speak-and-Compare demo
+jiwer                 # tests only (cross-checks our WER/CER)
+pytest

@@ -1,0 +1,21 @@
+# Scores all three systems on the same held-out test recordings
+model_yaml: configs/model.yaml
+manifest: data/torgo/manifest.csv
+test_splits: [test]
+results_dir: results
+device: auto
+bootstrap: 1000
+reference_system: baseline
+
+# identical decoding for every system
+decode:
+  beam_size: 10
+  ctc_weight: 0.3
+  penalty: 0.0
+  maxlenratio: 0.0
+  minlenratio: 0.0
+
+systems:
+  - {name: baseline, kind: baseline}
+  - {name: finetune, kind: finetune, checkpoint: exp/finetune}
+  - {name: adapter,  kind: adapter,  checkpoint: exp/adapter}

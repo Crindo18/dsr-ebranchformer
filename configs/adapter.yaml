@@ -1,0 +1,29 @@
+# Approach 3: adapter-enhanced E-Branchformer (pretrained weights frozen)
+# Same data, splits, loss, schedule and early stopping as finetune.yaml;
+# only the trainable parameters and learning rate differ.
+model_yaml: configs/model.yaml
+manifest: data/torgo/manifest.csv
+out_dir: exp/adapter
+mode: adapter
+
+adapter:
+  bottleneck: 64      # r: adapter hidden size (try 32 / 64 / 128 for the parameter-accuracy trade-off)
+  layers: all         # or a list of encoder block indices, e.g. [6, 7, 8, 9, 10, 11]
+  dropout: 0.1
+  scale: 1.0
+  activation: relu
+  train_layer_norms: false
+
+seed: 42
+epochs: 30
+lr: 1.0e-3            # adapters start at zero and can take a larger step size
+weight_decay: 0.01
+warmup_steps: 500
+max_batch_seconds: 120
+grad_accum: 1
+clip_grad: 1.0
+patience: 5
+select_metric: loss
+num_workers: 2
+amp: true
+device: auto
