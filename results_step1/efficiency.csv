@@ -1,0 +1,8 @@
+system,kind,total_params,trainable_params,trainable_pct,stored_mb,train_hours,peak_train_gpu_mb,latency_mean_s,latency_p90_s,rtf,device
+baseline,baseline,38471952,0,0.0,0.0,0.0,,0.3061,0.61582,0.09545,cuda
+finetune_lr1e-4,finetune,38471952,38471952,100.0,147.041,0.113,2668.0,0.28358,0.5682,0.08843,cuda
+finetune_lr1e-4_ep60,finetune,38471952,38471952,100.0,147.041,0.162,2668.0,0.28044,0.57199,0.08745,cuda
+finetune_lr2e-4_ep60,finetune,38471952,38471952,100.0,147.041,0.124,2668.0,0.28214,0.58587,0.08798,cuda
+adapter_r128_lr3e-3,adapter,39269136,797184,2.0301,3.062,0.103,1783.4,0.28481,0.59026,0.08881,cuda
+adapter_r128_lr3e-3_ep60,adapter,39269136,797184,2.0301,3.062,0.1,1783.4,0.28879,0.57162,0.09006,cuda
+adapter_r256_lr3e-3_ep60,adapter,40057104,1585152,3.9572,6.068,0.184,1814.8,0.26666,0.5448,0.08316,cuda

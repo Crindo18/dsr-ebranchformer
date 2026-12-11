@@ -1,0 +1,34 @@
+# Step 1 of the reviewer's plan: longer training (60 epochs) for both adapted systems,
+# plus one extra setting each (adapter r=256, fine-tuning lr 2e-4).
+#   python -m dsr.train --config configs/adapter.yaml  --override "adapter={bottleneck: 128}" lr=3.0e-3 epochs=60 out_dir=exp/adapter_r128_lr3e-3_ep60
+#   python -m dsr.train --config configs/adapter.yaml  --override "adapter={bottleneck: 256}" lr=3.0e-3 epochs=60 out_dir=exp/adapter_r256_lr3e-3_ep60
+#   python -m dsr.train --config configs/finetune.yaml --override lr=1.0e-4 epochs=60 out_dir=exp/finetune_lr1e-4_ep60
+#   python -m dsr.train --config configs/finetune.yaml --override lr=2.0e-4 epochs=60 out_dir=exp/finetune_lr2e-4_ep60
+# Settings are selected on validation loss (exp/<run>/train_summary.json); every run is
+# still evaluated and reported. The 30-epoch selections are included for comparison.
+#   python -m dsr.evaluate --config configs/eval_step1.yaml
+#   python scripts/make_report.py --results results_step1
+#   python scripts/subset_report.py --results results_step1
+model_yaml: configs/model.yaml
+manifest: data/torgo/manifest.csv
+test_splits: [test]
+results_dir: results_step1
+device: auto
+bootstrap: 1000
+reference_system: baseline
+
+decode:
+  beam_size: 10
+  ctc_weight: 0.3
+  penalty: 0.0
+  maxlenratio: 0.0
+  minlenratio: 0.0
+
+systems:
+  - {name: baseline,                 kind: baseline}
+  - {name: finetune_lr1e-4,          kind: finetune, checkpoint: exp/finetune_lr1e-4}
+  - {name: finetune_lr1e-4_ep60,     kind: finetune, checkpoint: exp/finetune_lr1e-4_ep60}
+  - {name: finetune_lr2e-4_ep60,     kind: finetune, checkpoint: exp/finetune_lr2e-4_ep60}
+  - {name: adapter_r128_lr3e-3,      kind: adapter,  checkpoint: exp/adapter_r128_lr3e-3}
+  - {name: adapter_r128_lr3e-3_ep60, kind: adapter,  checkpoint: exp/adapter_r128_lr3e-3_ep60}
+  - {name: adapter_r256_lr3e-3_ep60, kind: adapter,  checkpoint: exp/adapter_r256_lr3e-3_ep60}

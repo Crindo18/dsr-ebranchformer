@@ -1,0 +1,11 @@
+a,b,metric,diff,ci_low,ci_high,p_b_not_better,significant
+finetune_s42,finetune_s1,wer,-0.00563,-0.01752,0.0057,0.178,False
+finetune_s42,finetune_s1,cer,-0.00197,-0.01097,0.00618,0.308,False
+finetune_s42,finetune_s2,wer,0.00322,-0.00834,0.01383,0.708,False
+finetune_s42,finetune_s2,cer,0.00467,-0.00306,0.01213,0.878,False
+finetune_s42,adapter_s42,wer,0.06652,0.05144,0.08039,1.0,True
+finetune_s42,adapter_s42,cer,0.05093,0.03985,0.0621,1.0,True
+finetune_s42,adapter_s1,wer,0.06894,0.0533,0.08396,1.0,True
+finetune_s42,adapter_s1,cer,0.04817,0.0368,0.05966,1.0,True
+finetune_s42,adapter_s2,wer,0.09549,0.07949,0.11106,1.0,True
+finetune_s42,adapter_s2,cer,0.06445,0.05259,0.07658,1.0,True

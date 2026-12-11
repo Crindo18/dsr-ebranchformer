@@ -1,0 +1,4 @@
+system,kind,total_params,trainable_params,trainable_pct,stored_mb,train_hours,peak_train_gpu_mb,latency_mean_s,latency_p90_s,rtf,device
+baseline,baseline,38471952,0,0.0,0.0,0.0,,0.29706,0.60179,0.09264,cuda
+finetune,finetune,38471952,38471952,100.0,147.041,0.124,2668.0,0.28442,0.58251,0.08869,cuda
+adapter,adapter,40057104,1585152,3.9572,6.068,0.184,1814.8,0.28729,0.60104,0.08959,cuda

@@ -1,0 +1,29 @@
+# Step 3 of the reviewer's plan: three training seeds (42, 1, 2) of the selected pair from
+# eval_step1.yaml. Seed 42 is the original run; seeds 1 and 2 were trained with:
+#   python -m dsr.train --config configs/finetune.yaml --override lr=2.0e-4 seed=<s> epochs=60 out_dir=exp/finetune_lr2e-4_ep60_s<s>
+#   python -m dsr.train --config configs/adapter.yaml  --override "adapter={bottleneck: 256}" lr=3.0e-3 seed=<s> epochs=60 out_dir=exp/adapter_r256_lr3e-3_ep60_s<s>
+# Decoding is deterministic, so only training varies between seeds.
+#   python -m dsr.evaluate --config configs/eval_seeds.yaml
+#   python scripts/seed_summary.py --results results_seeds
+model_yaml: configs/model.yaml
+manifest: data/torgo/manifest.csv
+test_splits: [test]
+results_dir: results_seeds
+device: auto
+bootstrap: 1000
+reference_system: finetune_s42
+
+decode:
+  beam_size: 10
+  ctc_weight: 0.3
+  penalty: 0.0
+  maxlenratio: 0.0
+  minlenratio: 0.0
+
+systems:
+  - {name: finetune_s42, kind: finetune, checkpoint: exp/finetune_lr2e-4_ep60}
+  - {name: finetune_s1,  kind: finetune, checkpoint: exp/finetune_lr2e-4_ep60_s1}
+  - {name: finetune_s2,  kind: finetune, checkpoint: exp/finetune_lr2e-4_ep60_s2}
+  - {name: adapter_s42,  kind: adapter,  checkpoint: exp/adapter_r256_lr3e-3_ep60}
+  - {name: adapter_s1,   kind: adapter,  checkpoint: exp/adapter_r256_lr3e-3_ep60_s1}
+  - {name: adapter_s2,   kind: adapter,  checkpoint: exp/adapter_r256_lr3e-3_ep60_s2}

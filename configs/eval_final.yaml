@@ -1,0 +1,27 @@
+# Final three systems for the paper: baseline vs tuned fine-tuning vs tuned adapter
+# (each adapted system chosen by validation loss across eval_fairness, eval_lr_sweep and
+# eval_step1; seed 42, the run the selection was made on - see eval_seeds.yaml for seeds 1 and 2).
+# Gives the paired baseline comparisons and the per-utterance transcripts the paper needs.
+#   python -m dsr.evaluate --config configs/eval_final.yaml
+#   python scripts/make_report.py --results results_final
+#   python scripts/paper_extras.py
+model_yaml: configs/model.yaml
+manifest: data/torgo/manifest.csv
+test_splits: [test]
+results_dir: results_final
+device: auto
+bootstrap: 1000
+reference_system: baseline
+
+decode:
+  beam_size: 10
+  ctc_weight: 0.3
+  penalty: 0.0
+  maxlenratio: 0.0
+  minlenratio: 0.0
+
+# names "finetune" and "adapter" make dsr.evaluate also compare finetune -> adapter
+systems:
+  - {name: baseline, kind: baseline}
+  - {name: finetune, kind: finetune, checkpoint: exp/finetune_lr2e-4_ep60}        # lr 2e-4, 60 epochs (early-stopped)
+  - {name: adapter,  kind: adapter,  checkpoint: exp/adapter_r256_lr3e-3_ep60}    # r=256, lr 3e-3, 60 epochs

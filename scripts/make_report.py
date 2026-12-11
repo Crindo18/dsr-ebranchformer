@@ -30,7 +30,11 @@ LABELS = {"baseline": "Baseline", "finetune": "Fine-tuned", "adapter": "Adapter-
           "finetune_lr1e-4": "Fine-tuned lr=1e-4", "finetune_ep60": "Fine-tuned 60 epochs",
           # adapter learning-rate sweep (configs/eval_lr_sweep.yaml); plain "adapter" is r=64, lr=1e-3
           "adapter_lr3e-3": "Adapter r=64 lr=3e-3", "adapter_lr5e-3": "Adapter r=64 lr=5e-3",
-          "adapter_r128_lr3e-3": "Adapter r=128 lr=3e-3", "adapter_r128_lr5e-3": "Adapter r=128 lr=5e-3"}
+          "adapter_r128_lr3e-3": "Adapter r=128 lr=3e-3", "adapter_r128_lr5e-3": "Adapter r=128 lr=5e-3",
+          # step 1: 60-epoch runs (configs/eval_step1.yaml)
+          "finetune_lr1e-4_ep60": "Fine-tuned lr=1e-4, 60 ep", "finetune_lr2e-4_ep60": "Fine-tuned lr=2e-4, 60 ep",
+          "adapter_r128_lr3e-3_ep60": "Adapter r=128 lr=3e-3, 60 ep",
+          "adapter_r256_lr3e-3_ep60": "Adapter r=256 lr=3e-3, 60 ep"}
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e5e5e5"
 SEV_ORDER = ["mild", "moderate", "moderate-severe", "severe", "high", "mid", "low", "very-low"]
 

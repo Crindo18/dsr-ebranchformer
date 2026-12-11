@@ -1,0 +1,7 @@
+system,kind,total_params,trainable_params,trainable_pct,stored_mb,train_hours,peak_train_gpu_mb,latency_mean_s,latency_p90_s,rtf,device
+finetune_s42,finetune,38471952,38471952,100.0,147.041,0.124,2668.0,0.286,0.58451,0.08918,cuda
+finetune_s1,finetune,38471952,38471952,100.0,147.041,0.138,2668.2,0.2772,0.56447,0.08644,cuda
+finetune_s2,finetune,38471952,38471952,100.0,147.041,0.125,2670.8,0.32466,0.65953,0.10124,cuda
+adapter_s42,adapter,40057104,1585152,3.9572,6.068,0.184,1814.8,0.26658,0.54302,0.08313,cuda
+adapter_s1,adapter,40057104,1585152,3.9572,6.068,0.144,1811.9,0.31316,0.64699,0.09765,cuda
+adapter_s2,adapter,40057104,1585152,3.9572,6.068,0.1,1825.2,0.28776,0.58336,0.08974,cuda

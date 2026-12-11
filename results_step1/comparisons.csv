@@ -1,0 +1,13 @@
+a,b,metric,diff,ci_low,ci_high,p_b_not_better,significant
+baseline,finetune_lr1e-4,wer,-0.30982,-0.33717,-0.28507,0.0,True
+baseline,finetune_lr1e-4,cer,-0.17614,-0.19352,-0.16092,0.0,True
+baseline,finetune_lr1e-4_ep60,wer,-0.34201,-0.37264,-0.31538,0.0,True
+baseline,finetune_lr1e-4_ep60,cer,-0.19359,-0.21283,-0.17739,0.0,True
+baseline,finetune_lr2e-4_ep60,wer,-0.37098,-0.40162,-0.34446,0.0,True
+baseline,finetune_lr2e-4_ep60,cer,-0.21159,-0.23044,-0.19484,0.0,True
+baseline,adapter_r128_lr3e-3,wer,-0.27521,-0.30316,-0.24721,0.0,True
+baseline,adapter_r128_lr3e-3,cer,-0.14837,-0.16642,-0.13211,0.0,True
+baseline,adapter_r128_lr3e-3_ep60,wer,-0.27495,-0.30223,-0.24957,0.0,True
+baseline,adapter_r128_lr3e-3_ep60,cer,-0.14714,-0.16569,-0.13121,0.0,True
+baseline,adapter_r256_lr3e-3_ep60,wer,-0.30445,-0.333,-0.27696,0.0,True
+baseline,adapter_r256_lr3e-3_ep60,cer,-0.16066,-0.18011,-0.14332,0.0,True

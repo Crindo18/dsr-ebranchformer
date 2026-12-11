@@ -1,0 +1,7 @@
+a,b,metric,diff,ci_low,ci_high,p_b_not_better,significant
+baseline,finetune,wer,-0.37098,-0.40162,-0.34446,0.0,True
+baseline,finetune,cer,-0.21159,-0.23044,-0.19484,0.0,True
+baseline,adapter,wer,-0.30445,-0.333,-0.27696,0.0,True
+baseline,adapter,cer,-0.16066,-0.18011,-0.14332,0.0,True
+finetune,adapter,wer,0.06652,0.05144,0.08039,1.0,True
+finetune,adapter,cer,0.05093,0.03985,0.0621,1.0,True
