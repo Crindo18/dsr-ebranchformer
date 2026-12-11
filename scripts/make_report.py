@@ -43,9 +43,27 @@ def style(ax):
     ax.set_axisbelow(True)
 
 
+PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac",
+           "#7b61d1", "#2bb3c0", "#8c6d46", "#5a6270", "#c23b5a"]
+ASSIGNED: dict = {}
+
+
+def assign_colors(systems):
+    """Fixed colors for the three main systems; every other system gets the next
+    palette color not already in use, so no two systems in a figure share a color."""
+    ASSIGNED.clear()
+    used = {COLORS[s] for s in systems if s in COLORS}
+    free = [c for c in PALETTE if c not in used]
+    for s in systems:
+        ASSIGNED[s] = COLORS.get(s) or (free.pop(0) if free else "#999999")
+
+
 def color(name, i):
-    fallback = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
-    return COLORS.get(name, fallback[i % len(fallback)])
+    return ASSIGNED.get(name) or COLORS.get(name) or PALETTE[i % len(PALETTE)]
+
+
+def legend_cols(systems):
+    return len(systems) if len(systems) <= 4 else 3
 
 
 def pct(x):
@@ -71,6 +89,7 @@ def main():
     out = Path(a.results)
     s = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     systems = [o["system"] for o in s["overall"]]
+    assign_colors(systems)
     ov = {o["system"]: o for o in s["overall"]}
     eff = {e["system"]: e for e in s["efficiency"]}
 
@@ -125,9 +144,9 @@ def main():
     ax.set_ylabel("Error rate (%)")
     ax.set_title("Error rate on held-out test set (95% CI)", loc="left", fontsize=11)
     style(ax)
-    ax.legend(frameon=False, ncol=len(systems), loc="upper center", bbox_to_anchor=(0.5, -0.1))
+    ax.legend(frameon=False, ncol=legend_cols(systems), loc="upper center", bbox_to_anchor=(0.5, -0.1))
     fig.tight_layout()
-    fig.savefig(out / "fig_wer_cer_overall.png")
+    fig.savefig(out / "fig_wer_cer_overall.png", bbox_inches="tight")
     plt.close(fig)
 
     sev = s["by_group"].get("severity", [])
@@ -140,25 +159,31 @@ def main():
         ax.set_ylabel("WER (%)")
         ax.set_title("Word error rate by dysarthria severity", loc="left", fontsize=11)
         style(ax)
-        ax.legend(frameon=False, ncol=len(systems), loc="upper center", bbox_to_anchor=(0.5, -0.1))
+        ax.legend(frameon=False, ncol=legend_cols(systems), loc="upper center", bbox_to_anchor=(0.5, -0.1))
         fig.tight_layout()
-        fig.savefig(out / "fig_wer_by_severity.png")
+        fig.savefig(out / "fig_wer_by_severity.png", bbox_inches="tight")
         plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(5.5, 3.6), dpi=200)
     for i, n in enumerate(systems):
         x = max(eff[n]["trainable_params"], 1)
         y = ov[n]["wer"] * 100
-        ax.scatter([x], [y], s=60, color=color(n, i), edgecolor="white", linewidth=2, zorder=3)
-        ax.annotate(LABELS.get(n, n), (x, y), xytext=(8, 4), textcoords="offset points", color=TEXT)
+        ax.scatter([x], [y], s=60, color=color(n, i), edgecolor="white", linewidth=2, zorder=3,
+                   label=LABELS.get(n, n))
+        if len(systems) <= 4:  # with more systems, near-identical points make labels collide
+            ax.annotate(LABELS.get(n, n), (x, y), xytext=(8, 4), textcoords="offset points", color=TEXT)
+    if len(systems) > 4:
+        ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(1.02, 1), fontsize=9)
     ax.set_xscale("log")
-    ax.set_xlabel("Trained parameters (log scale; baseline plotted at 1)")
+    xlabel = "Trained parameters (log scale"
+    xlabel += "; baseline plotted at 1)" if "baseline" in systems else ")"
+    ax.set_xlabel(xlabel)
     ax.set_ylabel("WER (%)")
     ax.set_title("Accuracy vs. trained parameters", loc="left", fontsize=11)
     style(ax)
     ax.xaxis.grid(True, color=GRID, linewidth=0.8)
     fig.tight_layout()
-    fig.savefig(out / "fig_wer_vs_trainable.png")
+    fig.savefig(out / "fig_wer_vs_trainable.png", bbox_inches="tight")
     plt.close(fig)
     print(f"Wrote {out/'report.md'} and figures")
 
