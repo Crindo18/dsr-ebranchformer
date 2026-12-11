@@ -22,7 +22,15 @@ import numpy as np  # noqa: E402
 # Fixed categorical order (validated palette slots 1-3): the same system always
 # gets the same color in every figure.
 COLORS = {"baseline": "#257de0", "finetune": "#f47230", "adapter": "#00b894"}
-LABELS = {"baseline": "Baseline", "finetune": "Fine-tuned", "adapter": "Adapter-enhanced"}
+LABELS = {"baseline": "Baseline", "finetune": "Fine-tuned", "adapter": "Adapter-enhanced",
+          # adapter ablation (configs/eval_ablation.yaml); "adapter" above is r=64, all blocks
+          "adapter_r16": "Adapter r=16", "adapter_r32": "Adapter r=32",
+          "adapter_r128": "Adapter r=128", "adapter_upper": "Adapter r=64, blocks 6-11",
+          # fine-tuning fairness check (configs/eval_fairness.yaml)
+          "finetune_lr1e-4": "Fine-tuned lr=1e-4", "finetune_ep60": "Fine-tuned 60 epochs",
+          # adapter learning-rate sweep (configs/eval_lr_sweep.yaml); plain "adapter" is r=64, lr=1e-3
+          "adapter_lr3e-3": "Adapter r=64 lr=3e-3", "adapter_lr5e-3": "Adapter r=64 lr=5e-3",
+          "adapter_r128_lr3e-3": "Adapter r=128 lr=3e-3", "adapter_r128_lr5e-3": "Adapter r=128 lr=5e-3"}
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e5e5e5"
 SEV_ORDER = ["mild", "moderate", "moderate-severe", "severe", "high", "mid", "low", "very-low"]
 

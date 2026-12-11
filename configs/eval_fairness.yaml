@@ -1,0 +1,29 @@
+# Fine-tuning fairness check: the original fine-tune (lr 2e-5, 30 epochs) was still
+# improving at its last epoch, so give full fine-tuning a better chance before
+# comparing it with the adapter:
+#   finetune_lr1e-4 : lr 1e-4, 30 epochs   (python -m dsr.train --config configs/finetune.yaml --override lr=1.0e-4 out_dir=exp/finetune_lr1e-4)
+#   finetune_ep60   : lr 2e-5, 60 epochs   (python -m dsr.train --config configs/finetune.yaml --override epochs=60 out_dir=exp/finetune_ep60)
+# Same test recordings and decoding as eval.yaml; every system is compared with
+# the main adapter (r=64, all blocks).
+#   python -m dsr.evaluate --config configs/eval_fairness.yaml
+#   python scripts/make_report.py --results results_fairness
+model_yaml: configs/model.yaml
+manifest: data/torgo/manifest.csv
+test_splits: [test]
+results_dir: results_fairness
+device: auto
+bootstrap: 1000
+reference_system: adapter
+
+decode:
+  beam_size: 10
+  ctc_weight: 0.3
+  penalty: 0.0
+  maxlenratio: 0.0
+  minlenratio: 0.0
+
+systems:
+  - {name: finetune,        kind: finetune, checkpoint: exp/finetune}
+  - {name: finetune_lr1e-4, kind: finetune, checkpoint: exp/finetune_lr1e-4}
+  - {name: finetune_ep60,   kind: finetune, checkpoint: exp/finetune_ep60}
+  - {name: adapter,         kind: adapter,  checkpoint: exp/adapter}

@@ -1,0 +1,26 @@
+# Adapter ablation (README "Suggested experiments"): bottleneck size and placement.
+# Same test recordings and decoding as eval.yaml; every variant is compared with
+# the main adapter (r=64, all 12 blocks).
+#   python -m dsr.evaluate --config configs/eval_ablation.yaml
+#   python scripts/make_report.py --results results_ablation
+model_yaml: configs/model.yaml
+manifest: data/torgo/manifest.csv
+test_splits: [test]
+results_dir: results_ablation
+device: auto
+bootstrap: 1000
+reference_system: adapter
+
+decode:
+  beam_size: 10
+  ctc_weight: 0.3
+  penalty: 0.0
+  maxlenratio: 0.0
+  minlenratio: 0.0
+
+systems:
+  - {name: adapter_r16,   kind: adapter, checkpoint: exp/adapter_r16}
+  - {name: adapter_r32,   kind: adapter, checkpoint: exp/adapter_r32}
+  - {name: adapter,       kind: adapter, checkpoint: exp/adapter}
+  - {name: adapter_r128,  kind: adapter, checkpoint: exp/adapter_r128}
+  - {name: adapter_upper, kind: adapter, checkpoint: exp/adapter_upper}

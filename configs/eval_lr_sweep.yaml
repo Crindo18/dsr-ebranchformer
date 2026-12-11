@@ -1,0 +1,31 @@
+# Adapter learning-rate sweep, so the adapter gets the same tuning effort as
+# full fine-tuning did in eval_fairness.yaml (best fine-tune: lr 1e-4).
+#   adapter_lr3e-3 / adapter_lr5e-3             : r=64,  --override lr=3.0e-3 (or 5.0e-3)
+#   adapter_r128_lr3e-3 / adapter_r128_lr5e-3   : r=128, --override "adapter={bottleneck: 128}" lr=...
+#   (each with out_dir=exp/<name>, otherwise configs/adapter.yaml)
+# Pick the adapter setting by validation loss (exp/<name>/train_summary.json), not by test WER.
+#   python -m dsr.evaluate --config configs/eval_lr_sweep.yaml
+#   python scripts/make_report.py --results results_lr_sweep
+model_yaml: configs/model.yaml
+manifest: data/torgo/manifest.csv
+test_splits: [test]
+results_dir: results_lr_sweep
+device: auto
+bootstrap: 1000
+reference_system: finetune_lr1e-4
+
+decode:
+  beam_size: 10
+  ctc_weight: 0.3
+  penalty: 0.0
+  maxlenratio: 0.0
+  minlenratio: 0.0
+
+systems:
+  - {name: finetune_lr1e-4,     kind: finetune, checkpoint: exp/finetune_lr1e-4}
+  - {name: adapter,             kind: adapter,  checkpoint: exp/adapter}
+  - {name: adapter_lr3e-3,      kind: adapter,  checkpoint: exp/adapter_lr3e-3}
+  - {name: adapter_lr5e-3,      kind: adapter,  checkpoint: exp/adapter_lr5e-3}
+  - {name: adapter_r128,        kind: adapter,  checkpoint: exp/adapter_r128}
+  - {name: adapter_r128_lr3e-3, kind: adapter,  checkpoint: exp/adapter_r128_lr3e-3}
+  - {name: adapter_r128_lr5e-3, kind: adapter,  checkpoint: exp/adapter_r128_lr5e-3}

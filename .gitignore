@@ -3,6 +3,9 @@ __pycache__/
 data/
 exp/
 results/
+results_ablation/
+results_fairness/
+results_lr_sweep/
 pretrained/
 tests/_tiny_model/
 .venv/
