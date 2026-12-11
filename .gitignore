@@ -2,10 +2,9 @@ __pycache__/
 *.pyc
 data/
 exp/
-results/
-results_ablation/
-results_fairness/
-results_lr_sweep/
+# Result reports, figures and metrics are committed; per-utterance transcripts
+# (TORGO prompt texts) stay local.
+results*/hyps_*.csv
 pretrained/
 tests/_tiny_model/
 .venv/

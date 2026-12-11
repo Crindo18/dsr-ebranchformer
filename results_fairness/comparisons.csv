@@ -1,0 +1,9 @@
+a,b,metric,diff,ci_low,ci_high,p_b_not_better,significant
+adapter,finetune,wer,0.04238,0.02625,0.05869,1.0,True
+adapter,finetune,cer,0.0212,0.01068,0.03144,1.0,True
+adapter,finetune_lr1e-4,wer,-0.0845,-0.09969,-0.0695,0.0,True
+adapter,finetune_lr1e-4,cer,-0.04841,-0.0597,-0.03801,0.0,True
+adapter,finetune_ep60,wer,-0.00966,-0.02337,0.00495,0.094,False
+adapter,finetune_ep60,cer,-0.00817,-0.01799,0.00164,0.059,False
+finetune,adapter,wer,-0.04238,-0.05869,-0.02625,0.0,True
+finetune,adapter,cer,-0.0212,-0.03144,-0.01068,0.0,True

@@ -1,0 +1,5 @@
+system,kind,total_params,trainable_params,trainable_pct,stored_mb,train_hours,peak_train_gpu_mb,latency_mean_s,latency_p90_s,rtf,device
+finetune,finetune,38471952,38471952,100.0,147.041,0.109,2668.0,0.32425,0.62726,0.10111,cuda
+finetune_lr1e-4,finetune,38471952,38471952,100.0,147.041,0.113,2668.0,0.29161,0.59585,0.09093,cuda
+finetune_ep60,finetune,38471952,38471952,100.0,147.041,0.233,2668.0,0.29808,0.60461,0.09295,cuda
+adapter,adapter,38875152,403200,1.0372,1.559,0.09,1769.2,0.2975,0.58821,0.09277,cuda

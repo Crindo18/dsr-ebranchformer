@@ -1,0 +1,9 @@
+a,b,metric,diff,ci_low,ci_high,p_b_not_better,significant
+adapter,adapter_r16,wer,0.04024,0.02727,0.05279,1.0,True
+adapter,adapter_r16,cer,0.01917,0.01045,0.02808,1.0,True
+adapter,adapter_r32,wer,0.02307,0.01185,0.03401,1.0,True
+adapter,adapter_r32,cer,0.00915,0.00223,0.01681,0.992,True
+adapter,adapter_r128,wer,-0.03353,-0.04468,-0.02141,0.0,True
+adapter,adapter_r128,cer,-0.01683,-0.02529,-0.00886,0.0,True
+adapter,adapter_upper,wer,0.01529,-0.00081,0.03146,0.97,False
+adapter,adapter_upper,cer,0.01118,0.00082,0.02232,0.981,True
